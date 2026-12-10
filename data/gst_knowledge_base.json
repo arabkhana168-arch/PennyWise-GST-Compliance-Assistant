@@ -1,0 +1,102 @@
+{
+  "disclaimer": "General GST educational information only. PennyWise is an AI-powered compliance assistant, not a replacement for a qualified Chartered Accountant. Verify applicable GST provisions using official government sources (cbic-gst.gov.in, gst.gov.in).",
+  "categories": [
+    "Input Tax Credit",
+    "GSTR-2B",
+    "GSTR-1",
+    "GSTR-3B",
+    "E-way Bill",
+    "Invoice Reconciliation",
+    "Supplier Compliance"
+  ],
+  "articles": [
+    {
+      "id": "kb-itc-16-2",
+      "category": "Input Tax Credit",
+      "title": "Conditions to Claim Input Tax Credit (Section 16(2), CGST Act)",
+      "summary": "Core statutory conditions required before claiming ITC in GSTR-3B, including invoice reflection in GSTR-2B.",
+      "content": "Under Section 16(2) of the CGST Act, 2017, a registered recipient can claim Input Tax Credit only when: (1) they possess a valid tax invoice or debit note, (2) the goods or services have actually been received, (3) the supplier has furnished invoice details in GSTR-1/IFF and the credit appears in the recipient's GSTR-2B statement (Section 16(2)(aa)), (4) tax charged has actually been paid to the government, and (5) the recipient has furnished their GSTR-3B return. Additionally, under Rule 37, payment to the supplier must be made within 180 days from the invoice date to avoid ITC reversal.",
+      "source": "CGST Act, 2017 — Section 16(2) & Rule 36(4) / Rule 37 (CBIC Official Provisions)",
+      "source_url": "https://cbic-gst.gov.in",
+      "type": "statutory_reference"
+    },
+    {
+      "id": "kb-gstr2b-overview",
+      "category": "GSTR-2B",
+      "title": "Understanding GSTR-2B Auto-Drafted ITC Statement",
+      "summary": "How GSTR-2B works as a static monthly ITC statement generated on the 14th of the following month.",
+      "content": "GSTR-2B is an auto-drafted static Input Tax Credit statement generated once every month based on GSTR-1/IFF/GSTR-5/GSTR-6 filings made by suppliers up to the specified cut-off date (typically the 11th/13th of the succeeding month). Unlike GSTR-2A, GSTR-2B does not change retroactively once generated, making it the primary reference for ITC reconciliation before filing GSTR-3B.",
+      "source": "GST Portal Help — GSTR-2B Advisory & FAQs (gst.gov.in)",
+      "source_url": "https://www.gst.gov.in",
+      "type": "official_guidance"
+    },
+    {
+      "id": "kb-gstr1-compliance",
+      "category": "GSTR-1",
+      "title": "GSTR-1 Outward Supply Filing & Buyer ITC Impact",
+      "summary": "Why supplier delays or errors in GSTR-1 directly block your Input Tax Credit.",
+      "content": "GSTR-1 is the statement of outward supplies filed by your suppliers. When a supplier omits an invoice, enters an incorrect recipient GSTIN, uploads a wrong taxable value, or delays filing beyond the monthly/QRMP IFF cut-off, that invoice will not populate correctly in your GSTR-2B. Prompt supplier follow-up before the next GSTR-1/IFF due date helps restore eligible credit.",
+      "source": "CGST Rules — Rule 59 & GST Portal GSTR-1 Guide",
+      "source_url": "https://www.gst.gov.in",
+      "type": "general_information"
+    },
+    {
+      "id": "kb-gstr3b-filing",
+      "category": "GSTR-3B",
+      "title": "GSTR-3B Monthly Summary Return & ITC Reversal Checks",
+      "summary": "Aligning Table 4 of GSTR-3B with reconciled GSTR-2B figures to avoid notices.",
+      "content": "GSTR-3B is the monthly self-assessed summary return where taxpayers declare outward tax liability and claim eligible ITC in Table 4. Claiming ITC in GSTR-3B in excess of GSTR-2B (beyond permissible thresholds) can trigger automated DRC-01C/ASMT-10 discrepancy notices. Businesses should reconcile their Purchase Register against GSTR-2B prior to submitting GSTR-3B.",
+      "source": "CGST Rules — Rule 61 & Rule 88D (Excess ITC Intimation DRC-01C)",
+      "source_url": "https://cbic-gst.gov.in",
+      "type": "statutory_reference"
+    },
+    {
+      "id": "kb-eway-bill-basics",
+      "category": "E-way Bill",
+      "title": "E-Way Bill Thresholds, Validity & Verification Checklist",
+      "summary": "Key verification considerations for movement of goods and Rule 138 compliance.",
+      "content": "Under Rule 138 of the CGST Rules, an e-way bill is generally required for movement of goods of consignment value exceeding ₹50,000 (subject to state-specific intrastate thresholds and exemptions under Rule 138(14)). Validity depends on distance and cargo type (e.g., regular vs over-dimensional cargo) and must be verified directly against the official NIC E-Way Bill portal (ewaybillgst.gov.in). Never rely solely on invoice value to assume validity or extension eligibility—always check generation timestamp, expiry, Part-B vehicle details, and current portal rules.",
+      "source": "CGST Rules — Rule 138 & NIC E-Way Bill Portal (ewaybillgst.gov.in)",
+      "source_url": "https://ewaybillgst.gov.in",
+      "type": "requires_legal_verification"
+    },
+    {
+      "id": "kb-recon-methodology",
+      "category": "Invoice Reconciliation",
+      "title": "How Deterministic Purchase Register vs GSTR-2B Reconciliation Works",
+      "summary": "Classifying Exact Matches, Typo-Based Fuzzy Matches, Duplicates, Value Mismatches, and Missing Invoices.",
+      "content": "Structured reconciliation compares each Purchase Register entry against GSTR-2B using Supplier GSTIN and normalized Invoice Number: (1) Exact Match: GSTIN, invoice number, taxable value, and GST match within ₹1 rounding tolerance. (2) Fuzzy Match: Same supplier GSTIN and tax amount, with minor invoice number formatting differences or typos (e.g., 'O' vs '0', '/' vs '-'). (3) Duplicate: Repeated supplier GSTIN + invoice number in the Purchase Register risking double ITC claim. (4) Value/Tax Mismatch: Invoice present in both records but taxable value or GST differs. (5) Missing in GSTR-2B: Recorded in books but absent in GSTR-2B, exposing claimed ITC to disallowance.",
+      "source": "PennyWise Deterministic Accounting Framework (General Practice)",
+      "source_url": "",
+      "type": "general_information"
+    },
+    {
+      "id": "kb-supplier-followup",
+      "category": "Supplier Compliance",
+      "title": "Managing Non-Compliant Suppliers & Notice Etiquette",
+      "summary": "Best practices for structured vendor follow-ups and retaining payment/compliance records.",
+      "content": "Before withholding payments or reversing credit, MSMEs should send a clear, itemized discrepancy notice referencing the exact invoice number, date, taxable value, and GSTR-2B status. Maintaining an audit trail of supplier communications, owner approvals, and GSTR-1 amendment confirmations strengthens your position during departmental scrutiny.",
+      "source": "MSME GST Compliance Best Practices (General Guidance)",
+      "source_url": "",
+      "type": "general_information"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I claim ITC if an invoice is in my Purchase Register but missing from GSTR-2B?",
+      "a": "Generally no—under Section 16(2)(aa), ITC claim requires the supplier's invoice to be furnished in GSTR-1 and reflected in your GSTR-2B. You should follow up with the supplier to file or amend GSTR-1 before claiming. Consult your Chartered Accountant for case-specific treatment."
+    },
+    {
+      "q": "What should I do if there is a typo in the invoice number (e.g., O vs 0)?",
+      "a": "Verify the physical tax invoice and compare GSTIN, invoice date, taxable value, and tax amount. If only the books entry has a typing error, rectify your accounting register. If the supplier uploaded the wrong number in GSTR-1, ask them to amend it."
+    },
+    {
+      "q": "Why does PennyWise require human owner approval before sending a supplier notice?",
+      "a": "Supplier notices carry legal and commercial weight. PennyWise enforces Human-in-the-Loop (HITL) approval on the backend so no notice is ever dispatched automatically by AI without explicit business owner review and confirmation."
+    },
+    {
+      "q": "Does PennyWise connect directly to the live GSTN or NIC E-Way Bill portal?",
+      "a": "No. In this version, reconciliation runs on your uploaded CSVs or synthetic demo datasets, and e-way bill checks run against verified local/demo data unless an authorized GSP/portal API is configured. Always verify statutory rules and portal status on gst.gov.in and ewaybillgst.gov.in."
+    }
+  ]
+}

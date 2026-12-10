@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PennyWise — Agentic AI GST Compliance & ITC Protection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-overlay" class="sidebar-overlay" onclick="PennyWise.toggleMobileSidebar(false)"></div>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">₹</div>
+        <div>
+          <div class="brand-title">PennyWise</div>
+          <div class="brand-subtitle">GST Intelligence Platform</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Core Workspace</div>
+        <button class="nav-item active" data-route="overview" onclick="PennyWise.navigate('overview')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-route="copilot" onclick="PennyWise.navigate('copilot')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a7 7 0 0 1 7 7c0 2.5-1.3 4.7-3.3 5.9L15 20H9l-.7-4.1A7 7 0 0 1 12 3z"/><path d="M9 20h6"/></svg>
+          <span>AI Copilot</span>
+          <span class="nav-badge" id="badge-copilot">AI</span>
+        </button>
+        <button class="nav-item" data-route="reconciliation" onclick="PennyWise.navigate('reconciliation')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>Reconciliation</span>
+          <span class="nav-badge alert" id="badge-mismatches">5</span>
+        </button>
+        <button class="nav-item" data-route="suppliers" onclick="PennyWise.navigate('suppliers')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Supplier Intelligence</span>
+        </button>
+
+        <div class="nav-section-label">Compliance &amp; Actions</div>
+        <button class="nav-item" data-route="eway" onclick="PennyWise.navigate('eway')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>E-way Bill Monitor</span>
+        </button>
+        <button class="nav-item" data-route="notices" onclick="PennyWise.navigate('notices')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Notice Center</span>
+          <span class="nav-badge" id="badge-notices">0</span>
+        </button>
+        <button class="nav-item" data-route="knowledge" onclick="PennyWise.navigate('knowledge')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>GST Knowledge Hub</span>
+        </button>
+
+        <div class="nav-section-label">Governance</div>
+        <button class="nav-item" data-route="logs" onclick="PennyWise.navigate('logs')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Activity &amp; Audit Logs</span>
+        </button>
+        <button class="nav-item" data-route="settings" onclick="PennyWise.navigate('settings')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="conn-pill" id="sidebar-conn-pill" title="IBM watsonx Orchestrate Agent Status">
+          <span class="status-dot offline" id="sidebar-conn-dot"></span>
+          <span id="sidebar-conn-text">Checking IBM Agent...</span>
+        </div>
+        <div class="sidebar-user">
+          <div class="sidebar-user-info">
+            <div class="avatar-circle" id="sidebar-avatar">AC</div>
+            <div style="min-width:0">
+              <div class="sidebar-user-name" id="sidebar-owner-name">Anirban Chatterjee</div>
+              <div class="sidebar-version" id="sidebar-version">v1.0.0 · AICTE 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" aria-label="Toggle Menu" onclick="PennyWise.toggleMobileSidebar(true)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-title-wrap">
+            <h1 id="topbar-title">Executive Overview</h1>
+          </div>
+          <span class="demo-pill" id="topbar-demo-pill">SYNTHETIC DEMO DATA</span>
+        </div>
+
+        <div class="topbar-search">
+          <svg class="topbar-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="global-search-input" type="search" placeholder="Search invoices, GSTIN, suppliers, e-way bills..." autocomplete="off" />
+          <div id="global-search-dropdown" class="search-dropdown"></div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn btn-outline btn-sm" onclick="PennyWise.openDemoTour()" title="Guided 7-Step Evaluator Walkthrough">
+            Explore Demo
+          </button>
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle Dark/Light Theme" onclick="PennyWise.toggleTheme()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="icon-btn" title="Compliance Notifications" onclick="PennyWise.openNotificationsModal()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="notif-dot"></span>
+          </button>
+          <div class="business-chip" id="topbar-business-chip">
+            <div>
+              <strong id="topbar-biz-name">Maa Tara Precision Works</strong>
+              <span id="topbar-biz-gstin">19AABCM1234F1Z5</span>
+            </div>
+          </div>
+          <div class="avatar-circle" id="topbar-avatar" title="Business Owner">AC</div>
+        </div>
+      </header>
+
+      <main id="page-root" class="page-content">
+        <!-- Views rendered dynamically by static/js/app.js -->
+        <div class="card"><div class="skeleton" style="width:40%;margin-bottom:12px;"></div><div class="skeleton" style="width:80%;"></div></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Side Detail Drawer -->
+  <div id="detail-drawer" class="drawer-backdrop" onclick="if(event.target===this) PennyWise.closeDrawer()">
+    <div class="drawer-panel" id="detail-drawer-content"></div>
+  </div>
+
+  <!-- Modal -->
+  <div id="app-modal" class="modal-backdrop" onclick="if(event.target===this) PennyWise.closeModal()">
+    <div class="modal-card" id="app-modal-content"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/state.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
